@@ -1,0 +1,27 @@
+# Settlr's own database on the server. Localhost only, with a memory cap so it cannot starve its neighbours.
+name: settlr
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: settlr-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: settlr
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: settlr
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=40"]
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - settlr-pg:/var/lib/postgresql/data
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U settlr -d settlr"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  settlr-pg:

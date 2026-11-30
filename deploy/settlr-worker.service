@@ -1,0 +1,21 @@
+[Unit]
+Description=Settlr payment worker
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=settlr
+WorkingDirectory=/srv/settlr/apps/backend
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/env node --enable-source-maps --max-old-space-size=192 dist/worker.js
+Restart=always
+RestartSec=5
+MemoryMax=300M
+CPUWeight=50
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

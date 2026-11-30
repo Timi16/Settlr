@@ -1,0 +1,22 @@
+[Unit]
+Description=Settlr website
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=settlr
+WorkingDirectory=/srv/settlr/apps/web
+Environment=NODE_ENV=production MALLOC_ARENA_MAX=2
+ExecStart=/usr/bin/env node --max-old-space-size=320 node_modules/next/dist/bin/next start -p 3310 -H 127.0.0.1
+Restart=always
+RestartSec=5
+MemoryMax=480M
+CPUWeight=50
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/settlr/apps/web/.next
+
+[Install]
+WantedBy=multi-user.target

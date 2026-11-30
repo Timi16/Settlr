@@ -1,0 +1,18 @@
+# Settlr. The API is reached directly, so it sees exactly one proxy.
+usesettlr.xyz {
+	encode gzip zstd
+	header Strict-Transport-Security "max-age=31536000"
+	handle /api/* {
+		reverse_proxy 127.0.0.1:4310
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3310
+	}
+}
+www.usesettlr.xyz {
+	redir https://usesettlr.xyz{uri} permanent
+}
+api.usesettlr.xyz {
+	encode gzip zstd
+	reverse_proxy 127.0.0.1:4310
+}
