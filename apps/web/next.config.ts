@@ -15,7 +15,8 @@ const csp = [
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
-  images: { qualities: [75, 92] },
+  // Artwork is already sized and compressed. Resizing on demand would cost a small server most of its memory.
+  images: { unoptimized: true },
   // The browser only ever talks to this origin, so the login cookie stays first-party.
   rewrites: async () => [{ source: '/api/:path*', destination: `${api}/api/:path*` }],
   headers: async () => [

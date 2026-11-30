@@ -26,7 +26,7 @@ export default function Landing() {
       <main id="main" tabIndex={-1} className="outline-none">
         {/* Hero: the product stands in the valley, and the grass closes over its base. */}
         <section className="relative isolate">
-          <div className="absolute inset-x-0 top-0 -z-20 h-[1060px] bg-[#0a1018] max-md:h-[900px]" aria-hidden="true"><Image src="/scene.webp" quality={92} alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%]" /></div>
+          <div className="absolute inset-x-0 top-0 -z-20 h-[1060px] bg-[#0a1018] max-md:h-[900px]" aria-hidden="true"><Image src="/scene.webp" alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%]" /></div>
           <div className={`${WRAP} pt-36 text-center sm:pt-44`}>
             <h1 className="rise mx-auto text-[clamp(36px,6.2vw,76px)] font-medium leading-[1.02] tracking-[-0.055em] text-white">Know it’s paid <span className="block text-white/65">before it leaves the shop.</span></h1>
             <p className="rise mx-auto mt-5 max-w-[46ch] text-pretty md:max-w-none text-[17px] leading-relaxed text-white/85" style={{ animationDelay: '80ms' }}>Settlr checks every payment to your Stellar account against the order it belongs to.</p>
@@ -38,11 +38,11 @@ export default function Landing() {
           <div className="relative mt-14 sm:mt-16">
             <div className={`${WRAP} relative`}>
               <div className="rise mx-auto overflow-hidden rounded-[14px] border border-white/12 bg-canvas shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9)] max-md:mx-[-4px] max-md:h-[420px]" style={{ animationDelay: '240ms' }}>
-                <Image src="/shot-overview.webp" quality={92} alt="The Settlr overview: money received, money matched, payments that need a decision, and a board of orders. Sample data." width={2720} height={1700} priority sizes="(max-width: 768px) 900px, 1140px" className="block h-auto w-full max-md:h-[420px] max-md:w-auto max-md:max-w-none" />
+                <Image src="/shot-overview.webp" alt="The Settlr overview: money received, money matched, payments that need a decision, and a board of orders. Sample data." width={2720} height={1700} priority sizes="(max-width: 768px) 900px, 1140px" className="block h-auto w-full max-md:h-[420px] max-md:w-auto max-md:max-w-none" />
               </div>
             </div>
             {/* The meadow keeps its own proportions so the valley stays under the panel at every width. */}
-            <div className="pointer-events-none relative z-10 -mt-[21vw] w-full max-md:-mt-[34vw]" aria-hidden="true"><Image src="/grass.webp" quality={92} alt="" width={2880} height={900} sizes="100vw" className="block h-auto w-full max-md:w-[180%] max-md:max-w-none max-md:-translate-x-[22%]" /></div>
+            <div className="pointer-events-none relative z-10 -mt-[21vw] w-full max-md:-mt-[34vw]" aria-hidden="true"><Image src="/grass.webp" alt="" width={2880} height={900} sizes="100vw" className="block h-auto w-full max-md:w-[180%] max-md:max-w-none max-md:-translate-x-[22%]" /></div>
           </div>
         </section>
 
@@ -98,7 +98,7 @@ export default function Landing() {
         </section>
 
         <section className="relative isolate overflow-hidden">
-          <Image src="/scene.webp" quality={92} alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_35%]" aria-hidden="true" />
+          <Image src="/scene.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_35%]" aria-hidden="true" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#080809] via-[#080809]/10 to-[#080809]" aria-hidden="true" />
           <div className={`${WRAP} py-40 text-center sm:py-52`}>
             <h2 className="mx-auto max-w-[16ch] text-balance text-[clamp(36px,5.2vw,64px)] font-medium leading-[1.04] tracking-[-0.05em] text-white">Try it on one order.</h2>

@@ -7,7 +7,7 @@ import { Logo } from './logo';
 export function AuthPage({ mode }: { mode: 'in' | 'up' }) {
   return (
     <div className="relative isolate grid min-h-dvh place-items-center overflow-hidden px-4 py-10">
-      <Image src="/scene.webp" quality={92} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[50%_35%]" aria-hidden="true" />
+      <Image src="/scene.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[50%_35%]" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-[#080809]/45" aria-hidden="true" />
       <main className="rise w-full max-w-[400px] rounded-2xl border border-line bg-panel p-6 shadow-[0_40px_120px_rgb(0_0_0/0.7)] sm:p-8">
         <Link href="/" className="inline-block"><Logo /></Link>
