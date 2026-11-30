@@ -178,7 +178,7 @@ function Nav({ overview, accounts }: { overview?: Overview; accounts?: Account[]
           {a.syncProblem && <span className="ml-auto size-1.5 rounded-full bg-review"><span className="sr-only">Checking problem</span></span>}
         </Link>
       ))}
-      {item('/app/accounts', live.length ? 'Manage accounts' : 'Add an account', Wallet)}
+      {item('/app/accounts', !accounts || live.length ? 'Manage accounts' : 'Add an account', Wallet)}
     </nav>
   );
 }
@@ -195,10 +195,10 @@ function WatchStatus({ overview, health, offline }: { overview?: Overview; healt
   const bad = offline || (health && !health.worker) || !!sync?.lateAccounts || sync?.networkReset;
   return (
     <div className="flex items-center gap-2.5 rounded-lg border border-line px-2.5 py-2">
-      <span className={`size-1.5 shrink-0 rounded-full ${bad ? 'bg-review' : paused ? 'bg-line-strong' : 'bg-paid'}`} aria-hidden="true" />
+      <span className={`size-1.5 shrink-0 rounded-full ${bad ? 'bg-review' : paused || !sync ? 'bg-line-strong' : 'bg-paid'}`} aria-hidden="true" />
       <p className="min-w-0 flex-1 text-[12px] leading-4">
-        <span className="block font-medium">{offline ? 'Cannot reach Settlr' : bad ? 'Not watching properly' : !sync?.activeAccounts ? 'No accounts yet' : `Watching ${plural(sync.activeAccounts, 'account')}`}</span>
-        <span className="num text-faint">{paused ? 'This screen is paused' : sync?.lastSyncedAt ? `Checked ${ago(sync.lastSyncedAt)}` : 'Not checked yet'}</span>
+        <span className="block font-medium">{offline ? 'Cannot reach Settlr' : !sync ? 'Loading' : bad ? 'Not watching properly' : !sync.activeAccounts ? 'No accounts yet' : `Watching ${plural(sync.activeAccounts, 'account')}`}</span>
+        <span className="num text-faint">{paused ? 'This screen is paused' : !sync ? 'One moment' : sync.lastSyncedAt ? `Checked ${ago(sync.lastSyncedAt)}` : 'Not checked yet'}</span>
       </p>
       <button type="button" className="grid size-6 place-items-center rounded-md text-faint hover:bg-sunk hover:text-ink" aria-label={paused ? 'Resume live updates' : 'Pause live updates'} title={paused ? 'Resume live updates' : 'Pause live updates'} onClick={toggle}>{paused ? <Play size={12} /> : <Pause size={12} />}</button>
     </div>

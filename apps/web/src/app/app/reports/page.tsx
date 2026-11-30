@@ -52,7 +52,7 @@ export default function ReportsPage() {
           <p className={`card mb-2.5 flex items-start gap-2.5 px-4 py-3 text-[13px] ${data.balanced ? '' : '!bg-bad-wash text-bad-ink'}`}>
             {data.balanced ? <><CheckCircle2 size={16} className="mt-px shrink-0 text-paid" aria-hidden="true" /> It adds up. Every payment that arrived is in exactly one group, and matched payments equal the orders they paid.</> : <><TriangleAlert size={16} className="mt-px shrink-0" aria-hidden="true" /> These figures do not agree. This is a fault in Settlr. Do not rely on this report until it is fixed.</>}
           </p>
-          <div className="space-y-2.5">{data.assets.map((a) => <AssetCard key={a.assetKey} a={a} />)}</div>
+          <div className="space-y-2.5">{[...data.assets].sort((x, y) => y.orders.count - x.orders.count).map((a) => <AssetCard key={a.assetKey} a={a} />)}</div>
           <p className="mt-4 text-[13.5px] text-faint">Each asset is reported separately. They are never added together.</p>
         </>
       )}

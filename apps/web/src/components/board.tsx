@@ -30,7 +30,7 @@ function Column({ title, path, icon: Icon, tone, empty, limit }: (typeof COLUMNS
     <section aria-label={title} className="flex min-w-0 flex-col rounded-xl border border-line p-1.5">
       <h3 className="flex h-8 items-center gap-2 px-1.5 text-[13px] font-medium">
         <Icon size={15} className={tone} aria-hidden="true" /> {title}
-        <span className="num rounded-[6px] bg-sunk px-1.5 text-[11.5px] leading-5 text-soft">{list.data?.total ?? 0}</span>
+        <span className="num rounded-[6px] bg-sunk px-1.5 text-[11.5px] leading-5 text-soft">{list.data?.total ?? '·'}</span>
       </h3>
       <div className="mt-1 space-y-1.5">
         {!list.data ? [0, 1, 2].map((i) => <div key={i} className="skeleton h-[104px]" />) : list.data.items.length === 0 ? <p className="rounded-lg border border-dashed border-line py-8 text-center text-[12.5px] text-faint">{empty}</p> : list.data.items.map((o) => <Card key={o.id} o={o} />)}
