@@ -7,13 +7,13 @@
  */
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { Asset, Keypair, Memo, Networks, Operation, TransactionBuilder } from '@stellar/stellar-sdk';
-import puppeteer, { type Page } from 'puppeteer-core';
+import { Asset, Keypair, Memo, Operation } from '@stellar/stellar-sdk';
+import type { Page } from 'puppeteer-core';
+import { fill, has, installWallet, launch, press, waitFor, type WalletMode } from './browser.js';
 import { fundWallet, payOp, sleep, submit } from './testnet.js';
 
 const SITE = process.env.SITE ?? 'http://localhost:3100';
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 let failures = 0;
 const check = (name: string, ok: boolean, extra = '') => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${extra ? `  (${extra})` : ''}`); };
 
@@ -26,7 +26,7 @@ await Promise.all([shop, customer, issuer].map((k) => fundWallet(k.publicKey()))
 await Promise.all([shop, customer].map((k) => submit(k, [Operation.changeTrust({ asset: USDC })])));
 await submit(issuer, [payOp(customer, '200', USDC)]);
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] });
+const browser = await launch();
 process.on('uncaughtException', async (e) => { console.error(e); await browser.close().catch(() => undefined); process.exit(1); });
 const merchantView = await browser.createBrowserContext();
 const customerView = await browser.createBrowserContext();
@@ -39,68 +39,9 @@ for (const p of [m, c]) {
   p.on('console', (x) => x.type() === 'error' && !/401|404|409|422/.test(x.text()) && problems.push(x.text().slice(0, 200)));
 }
 
-// ---- A stand-in for the wallet extension: same messages, a real key, approval on request ----
-let mode: 'approve' | 'decline' | 'wrong-network' = 'approve';
-await c.exposeFunction('testWallet', (type: string, xdr?: string) => {
-  if (type === 'REQUEST_CONNECTION_STATUS') return { isConnected: true };
-  if (type === 'REQUEST_ALLOWED_STATUS') return { isAllowed: true };
-  if (type === 'REQUEST_ACCESS' || type === 'REQUEST_PUBLIC_KEY') return { publicKey: customer.publicKey() };
-  if (type === 'REQUEST_NETWORK_DETAILS') return { networkDetails: { network: 'X', networkName: 'X', networkUrl: '', networkPassphrase: mode === 'wrong-network' ? Networks.PUBLIC : Networks.TESTNET } };
-  if (type === 'SUBMIT_TRANSACTION') {
-    if (mode === 'decline') return { signedTransaction: '', signerAddress: '', apiError: { code: -4, message: 'The user rejected this request.' } };
-    const tx = TransactionBuilder.fromXDR(xdr!, Networks.TESTNET);
-    tx.sign(customer);
-    return { signedTransaction: tx.toXDR(), signerAddress: customer.publicKey() };
-  }
-  return {};
-});
-await c.evaluateOnNewDocument(() => {
-  addEventListener('message', async (e) => {
-    if (e.data?.source !== 'FREIGHTER_EXTERNAL_MSG_REQUEST') return;
-    const answer = await (window as any).testWallet(e.data.type, e.data.transactionXdr);
-    postMessage({ source: 'FREIGHTER_EXTERNAL_MSG_RESPONSE', messagedId: e.data.messageId, ...answer }, location.origin);
-  });
-});
+let mode: WalletMode = 'approve';
+await installWallet(c, customer, () => mode);
 
-// ---- Helpers ----
-// A page that is navigating has nothing to say yet.
-const has = (p: Page, text: string | RegExp): Promise<boolean> => p.evaluate((s, f) => new RegExp(s, f).test(document.body.innerText), typeof text === 'string' ? text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : text.source, 'i').catch(() => false);
-async function waitFor(p: Page, text: string | RegExp, seconds = 60): Promise<number> {
-  const started = Date.now();
-  while (Date.now() - started < seconds * 1000) { if (await has(p, text)) return Math.round((Date.now() - started) / 100) / 10; await sleep(300); }
-  console.log(`--- screen while waiting for ${text}:\n${(await p.evaluate(() => document.body.innerText)).slice(0, 900)}`);
-  throw new Error(`Never saw ${text}`);
-}
-async function press(p: Page, name: string) {
-  for (let i = 0; i < 40; i++) {
-    const h = await p.evaluateHandle((n) => {
-      const open = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document;
-      return [...open.querySelectorAll('button, a')].filter((b) => (b as HTMLElement).offsetParent !== null && !(b as HTMLButtonElement).disabled && (b as HTMLElement).innerText.trim().startsWith(n))[0] ?? null;
-    }, name).catch(() => null);
-    const el = h?.asElement();
-    if (el) { await (el as any).click(); await sleep(350); return; }
-    await sleep(250);
-  }
-  throw new Error(`No button "${name}"`);
-}
-async function fill(p: Page, label: string, value: string) {
-  for (let i = 0; i < 60; i++) {
-    const h = await p.evaluateHandle((l) => {
-      const open = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document;
-      const tag = [...open.querySelectorAll('label')].find((x) => x.innerText.trim().startsWith(l));
-      return tag ? (tag.htmlFor ? document.getElementById(tag.htmlFor) : tag.querySelector('input,textarea')) : null;
-    }, label).catch(() => null);
-    const el = h?.asElement() as any;
-    if (el) {
-      await el.click({ count: 3 });
-      await p.keyboard.press('Backspace');
-      await el.type(value, { delay: 8 });
-      return;
-    }
-    await sleep(250);
-  }
-  throw new Error(`No field "${label}"`);
-}
 const go = (p: Page, path: string) => p.goto(SITE + path, { waitUntil: 'networkidle2' });
 async function newOrder(amount: string, label: string): Promise<{ id: string; pay: string; reference: string }> {
   await press(m, 'New order');
