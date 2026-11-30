@@ -1,0 +1,96 @@
+<!doctype html><body style="margin:0;background:#000"><script>
+const W=2880,H=1800;
+function gl(frag){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('webgl2',{preserveDrawingBuffer:true});
+const s=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));return o};
+const p=g.createProgram();g.attachShader(p,s(g.VERTEX_SHADER,`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0,1);}`));g.attachShader(p,s(g.FRAGMENT_SHADER,frag));g.linkProgram(p);g.useProgram(p);
+const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+g.uniform2f(g.getUniformLocation(p,'R'),W,H);g.drawArrays(g.TRIANGLES,0,3);return c}
+window.sky=()=>gl(`#version 300 es
+precision highp float;uniform vec2 R;out vec4 o;
+float S(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
+float h(vec2 p){uvec2 q=uvec2(ivec2(floor(p*8.)))*uvec2(1597334673u,3812015801u);uint n=(q.x^q.y)*1597334673u;n^=n>>16;n*=2654435769u;n^=n>>15;return float(n)*(1./4294967295.);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<8;i++){v+=a*n(p);p=m*p*2.03+7.1;a*=.5;}return v;}
+float ridge(float x,float s,float seed,float oct){float v=0.,a=.5;vec2 p=vec2(x*s,seed);for(int i=0;i<9;i++){if(float(i)>oct)break;float k=n(p);v+=a*(1.-abs(2.*k-1.));p=p*2.07+vec2(3.1,1.7);a*=.47;}return v;}
+vec3 sky(vec2 u){
+  vec3 top=vec3(.027,.055,.105),mid=vec3(.105,.155,.26),low=vec3(.36,.27,.31),hot=vec3(.98,.50,.17);
+  float y=u.y;
+  vec3 c=mix(top,mid,S(1.0,.62,y));
+  c=mix(c,low,S(.78,.52,y));
+  c=mix(c,hot*.82,S(.60,.41,y));
+  vec2 s=vec2(.80,.455);float d=length((u-s)*vec2(1.6,1.)*vec2(.62,1.));
+  c+=vec3(1.,.56,.2)*exp(-d*5.2)*.85;
+  c+=vec3(1.,.83,.5)*exp(-d*19.)*.95;
+  return c;}
+void main(){
+  vec2 u=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 q=vec2(u.x*asp,u.y);
+  vec3 c=sky(u);
+  // stars
+  vec2 g=floor(gl_FragCoord.xy/3.);float st=h(g);c+=vec3(.8,.88,1.)*step(.9990,st)*S(.66,1.,u.y)*(.15+.6*h(g+3.));
+  // long streaked cloud, lit from under
+  for(int k=0;k<3;k++){float fk=float(k);
+    vec2 p=vec2(q.x*(1.05+.35*fk)+fk*9.3,(u.y-.42)*(6.8-1.2*fk)+fk*4.);
+    float w=fbm(p*.9+3.);float cl=fbm(p+vec2(w*1.6,w*.5));
+    float m=S(.52,.83,cl)*S(.42,.5,u.y)*S(.86-.08*fk,.55,u.y);
+    float under=S(.5,.9,fbm(p+vec2(.0,-.35)+vec2(w*1.6,w*.5)));
+    float near=exp(-length((u-vec2(.80,.47))*vec2(1.3,1.6))*2.1);
+    vec3 lit=mix(vec3(.23,.21,.29),vec3(1.,.50,.22),clamp(near*1.5+.12,0.,1.));
+    vec3 cc=mix(lit*1.05,vec3(.10,.12,.19),under*.75);
+    c=mix(c,cc,m*(.62-.12*fk));}
+  // ranges, far to near
+  vec3 haze=vec3(.80,.42,.22);
+  float fog=0.;
+  for(int i=0;i<6;i++){float f=float(i)/5.;
+    float base=.475-.040*float(i)-.006*float(i*i);
+    float sc=.62+.30*float(i);
+    float amp=.20+.018*float(i);
+    float r=base+amp*(ridge(q.x+float(i)*5.77,sc,float(i)*11.3+2.,7.)-.52);
+    // valley in the middle so the panel sits in it
+    r-=.05*exp(-pow((u.x-.5)/.26,2.))*f*1.5;
+    float e=S(.0012,-.0012,u.y-r);
+    float depth=max(r-u.y,0.);
+    float tex=fbm(q*vec2(16.,26.)*(1.+f)+float(i)*3.);
+    vec3 col=mix(vec3(.40,.235,.215),vec3(.018,.026,.04),pow(f,.62));
+    float face=ridge(q.x+float(i)*5.77+.012,sc,float(i)*11.3+2.,7.)-ridge(q.x+float(i)*5.77-.012,sc,float(i)*11.3+2.,7.);
+    col*=.82+.36*tex;
+    float rim=exp(-depth*(150.-60.*f))*(.55-.4*f)*(0.35+exp(-pow((u.x-.80)/.34,2.)));
+    col+=vec3(1.,.50,.2)*rim*clamp(.5+face*5.,.1,1.);
+    float mist=S(.0,.13+.05*f,depth)*(1.-f*.82);
+    float mn=fbm(vec2(q.x*2.3+float(i)*7.,u.y*11.));
+    col=mix(col,haze*mix(.62,.16,f),mist*(.35+.75*mn)*.9);
+    c=mix(c,col,e);}
+  // valley fog
+  float vf=fbm(vec2(q.x*1.5,u.y*9.)+11.);float band=exp(-pow((u.y-.145)/.085,2.));
+  c=mix(c,vec3(.34,.21,.20),band*S(.35,.8,vf)*.5);
+  // into black at the bottom
+  c*=mix(.10,1.,S(.0,.20,u.y));
+  c*=1.-.28*pow(length((u-vec2(.5,.55))*vec2(1.,.8)),2.);
+  c=pow(max(c,0.),vec3(.94));
+  c+=(h(gl_FragCoord.xy+.5)-.5)*.026;
+  o=vec4(c,1);}`);
+// Backlit grass, drawn blade by blade from back to front.
+window.grass=()=>{const c=document.createElement('canvas');c.width=W;c.height=900;const x=c.getContext('2d');
+let sd=7;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
+const N=(t,s)=>{const i=Math.floor(t),f=t-i,u=f*f*(3-2*f),r=k=>{const v=Math.sin((k+s)*127.1)*43758.5453;return v-Math.floor(v)};return r(i)*(1-u)+r(i+1)*u};
+const top=X=>{const t=X/W;const dip=Math.exp(-Math.pow((t-.5)/.24,2));return 180+250*dip-70*(N(t*3.1,4)-.5)-46*(N(t*9,9)-.5)-18*(N(t*27,2)-.5)-70*Math.exp(-Math.pow((t-.98)/.2,2))-40*Math.exp(-Math.pow((t-.02)/.2,2))};
+// soil, so nothing shows through
+x.beginPath();x.moveTo(0,900);for(let X=0;X<=W;X+=4)x.lineTo(X,top(X)+34);x.lineTo(W,900);x.closePath();x.fillStyle='#070808';x.fill();
+const rows=64;
+for(let r=0;r<rows;r++){const f=r/(rows-1);const per=1500;
+ for(let k=0;k<per;k++){const X=rnd()*(W+80)-40;const y0=top(X)+20+f*(900-top(X))*1.02+rnd()*16;
+  const len=(34+46*rnd())*(.55+.95*f)*(.75+.5*N(X/170,5));const wind=(N(X/240+f*3,3)-.35)*len*.75+(rnd()-.5)*len*.34;
+  const sun=Math.exp(-Math.pow((X/W-.80)/.42,2));const edge=Math.pow(Math.max(0,1-f*1.75),1.15);
+  const lit=Math.min(1,(.16+1.05*edge)*(.42+.72*sun)*(.5+.6*rnd()));
+  const hue=26+16*rnd()+10*(1-sun);const L=6+50*lit*lit+20*lit;const S=38+36*lit;
+  const gx=x.createLinearGradient(X,y0,X+wind,y0-len);gx.addColorStop(0,`hsl(${90-30*lit} 18% ${2.2+3*lit}%)`);gx.addColorStop(.55,`hsl(${56-12*lit} ${S*.7}% ${3+L*.36}%)`);gx.addColorStop(1,`hsl(${hue} ${S}% ${Math.min(74,L)}%)`);
+  const w=(1.1+1.5*rnd())*(.7+1.1*f);
+  x.beginPath();x.moveTo(X-w,y0);x.quadraticCurveTo(X+wind*.25-w*.4,y0-len*.6,X+wind,y0-len);x.quadraticCurveTo(X+wind*.25+w*.7,y0-len*.55,X+w,y0);x.fillStyle=gx;x.fill();
+  if(rnd()<.034*edge){x.beginPath();x.ellipse(X+wind,y0-len,2+2.2*rnd(),5+6*rnd(),wind/len,0,7);x.fillStyle=`hsl(${34+rnd()*10} 78% ${30+38*lit}% / ${(.4+.5*rnd())*Math.min(1,edge*1.4)})`;x.fill()}
+ }
+ if(r%4===3){x.globalCompositeOperation='source-atop';x.fillStyle=`rgb(0 0 0 / ${.012+.02*f})`;x.fillRect(0,0,W,900);x.globalCompositeOperation='source-over'}
+}
+const g=x.createLinearGradient(0,560,0,880);g.addColorStop(0,'rgb(8 8 9 / 0)');g.addColorStop(1,'rgb(8 8 9 / 1)');x.globalCompositeOperation='source-atop';x.fillStyle=g;x.fillRect(0,560,W,340);
+return c};
+window.out=async(c,type,q)=>{const b=await new Promise(r=>c.toBlob(r,type,q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)};
+</script>
