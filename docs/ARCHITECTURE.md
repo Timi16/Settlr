@@ -173,11 +173,11 @@ Login is email and password through Better Auth. No Stellar key is stored on the
 
 ## 8. Deployment
 
-One server: Caddy → web, API and worker under pm2, Postgres in Docker bound to localhost.
+One server: Caddy → web, API and worker as systemd services with memory limits and their own user, Postgres in Docker bound to localhost. Builds happen on the developer's machine, because the server is small: `deploy/deploy.sh`.
 
 - Exactly one worker, enforced by a Postgres advisory lock.
 - `/api/health` fails if any account has missed three of its polling intervals, which catches a live process doing nothing.
-- Nightly `pg_dump` off the server.
+- Nightly `pg_dump`, kept seven days on the server (`deploy/backup.sh`). Copy it elsewhere if the data matters.
 - Local setup is in the [README](../README.md). It works with or without Docker.
 
 ## 9. What Settlr cannot see

@@ -19,7 +19,7 @@ About 14.5 days.
 
 **Cut first if late:** Freighter pay button (optional, not scheduled), close/reopen actions, CSV for transactions, the wide-feed optimisation. **Never cut:** property tests, reset detection, E10, E14.
 
-**Status, 29 Nov 2026:** the backend parts of Phases 0 to 5 are built and tested, and the evidence scenarios pass against a local deployment ([evidence](EVIDENCE.md)). On 30 Nov the landing page, dashboard and pay page were built and reviewed. Remaining: CI, deployment, recorded demo, and the final evidence run.
+**Status, 29 Nov 2026:** the backend parts of Phases 0 to 5 are built and tested, and the evidence scenarios pass against a local deployment ([evidence](EVIDENCE.md)). On 30 Nov the landing page, dashboard and pay page were built and reviewed. On 30 Nov it was deployed to https://usesettlr.xyz, the evidence was run there, and the demonstration recorded. Remaining: CI.
 
 ## 2. Risks
 

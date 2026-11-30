@@ -4,7 +4,7 @@ Merchant payment verification and reconciliation on Stellar **Testnet**. A merch
 
 Settlr never holds keys or funds, and nobody can mark an order as paid by hand.
 
-**Status:** backend (NestJS) and web app (Next.js: landing page, dashboard, pay page) built and connected. Not deployed.
+**Status:** backend (NestJS) and web app (Next.js: landing page, dashboard, pay page) built, connected and live at **https://usesettlr.xyz**.
 
 ## Run it
 
@@ -13,7 +13,7 @@ pnpm install
 pnpm dev        # Postgres, API, worker and web app together: http://localhost:3100
 ```
 
-Needs Node 22.12+ and pnpm, and no Docker. With it running, `pnpm journey` plays the whole product in a real browser on real Testnet payments: sign up, add an account, take a wallet payment, handle exceptions, reconcile. A recording is in [demo/journey.mp4](demo/journey.mp4).
+Needs Node 22.12+ and pnpm, and no Docker. With it running, `pnpm journey` plays the whole product in a real browser on real Testnet payments: sign up, add an account, take a wallet payment, handle exceptions, reconcile. The captioned demonstration is [demo/settlr-demo.mp4](demo/settlr-demo.mp4).
 
 ### Or run the parts yourself
 
@@ -49,6 +49,8 @@ After a Testnet reset, syncing stops on purpose. Run `pnpm epoch:start --confirm
 
 | Document | Read it for |
 |---|---|
+| [Submission](docs/SUBMISSION.md) | Every requirement and its proof |
+| [Test results](docs/TEST-RESULTS.md) | What was run and what happened |
 | [Architecture](docs/ARCHITECTURE.md) | Components, data flow, security, deployment |
 | [Verification](docs/VERIFICATION.md) | Exactly how a transfer is checked and matched |
 | [API](docs/API.md) | Routes |
