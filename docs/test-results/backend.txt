@@ -1,0 +1,223 @@
+ ✓ test/unit/engine.test.ts > money > parses exactly 5ms
+ ✓ test/unit/engine.test.ts > money > refuses "" 1ms
+ ✓ test/unit/engine.test.ts > money > refuses "-1" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses "+1" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses "1e3" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses "1." 0ms
+ ✓ test/unit/engine.test.ts > money > refuses ".5" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses "1.00000001" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses " 1" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses "1 " 2ms
+ ✓ test/unit/engine.test.ts > money > refuses "1,000" 1ms
+ ✓ test/unit/engine.test.ts > money > refuses "NaN" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses "0x10" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses "٣" 0ms
+ ✓ test/unit/engine.test.ts > money > refuses "922337203685.4775808" 0ms
+ ✓ test/unit/engine.test.ts > money > round-trips every amount 11ms
+ ✓ test/unit/engine.test.ts > money > formats negatives 0ms
+ ✓ test/unit/engine.test.ts > reference > matches the documented example 0ms
+ ✓ test/unit/engine.test.ts > reference > reads its own references exactly 39ms
+ ✓ test/unit/engine.test.ts > reference > normalises " STL-7K3QM9XW4 " 1ms
+ ✓ test/unit/engine.test.ts > reference > normalises "stl-7k3qm9xw4" 0ms
+ ✓ test/unit/engine.test.ts > reference > normalises "STL7K3QM9XW4" 0ms
+ ✓ test/unit/engine.test.ts > reference > normalises "STL 7K3Q M9XW 4" 0ms
+ ✓ test/unit/engine.test.ts > reference > normalises "stl-7k3q-m9xw-4" 0ms
+ ✓ test/unit/engine.test.ts > reference > reads look-alike letters 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "" 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "STL-" 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "STL" 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "hello" 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "STL-7K3QM9XW" 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "STL-7K3QM9XW44" 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "XTL-7K3QM9XW4" 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "stl-7k3qm9xw5" 0ms
+ ✓ test/unit/engine.test.ts > reference > refuses "STL-UUUUUUUUU" 0ms
+ ✓ test/unit/engine.test.ts > reference > never turns one wrong character into a different reference 9ms
+ ✓ test/unit/engine.test.ts > reference > measures edits 1ms
+ ✓ test/unit/engine.test.ts > evaluate > verifies only when every check passes 2ms
+ ✓ test/unit/engine.test.ts > evaluate > failed for { txSuccessful: false } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > unsupported_type for { opType: 'invoke_host_function' } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > unsupported_type for { opType: 'create_account' } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > unsupported_type for { opType: 'account_merge' } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > unmatched for {} / null 0ms
+ ✓ test/unit/engine.test.ts > evaluate > wrong_account for {} / { receivingAccountId: 'B' } 0ms
+ ✓ test/unit/engine.test.ts > evaluate > multiple_transfers for { incomingCount: 2 } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > order_cancelled for {} / { …(1) } 0ms
+ ✓ test/unit/engine.test.ts > evaluate > order_cancelled for {} / { …(1) } 0ms
+ ✓ test/unit/engine.test.ts > evaluate > verified for {} / { …(1) } 0ms
+ ✓ test/unit/engine.test.ts > evaluate > wrong_asset for { assetKey: 'USDC:GA' } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > wrong_asset for { assetKey: 'USDC:GA' } / { assetKey: 'USDC:GB' } 0ms
+ ✓ test/unit/engine.test.ts > evaluate > duplicate_payment for {} / { alreadyPaid: true } 0ms
+ ✓ test/unit/engine.test.ts > evaluate > duplicate_payment for { amount: 1n } / { alreadyPaid: true } 0ms
+ ✓ test/unit/engine.test.ts > evaluate > underpaid for { amount: 99n } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > overpaid for { amount: 101n } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > verified for { opType: 'path_payment_strict_send' } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > verified for { …(1) } / {} 0ms
+ ✓ test/unit/engine.test.ts > evaluate > keeps evaluating after a failure 0ms
+ ✓ test/unit/engine.test.ts > evaluate > marks order checks not applicable without an order 0ms
+ ✓ test/unit/engine.test.ts > evaluate > verified implies every condition, for any input 417ms
+ ✓ test/unit/engine.test.ts > deriveStatus > pending 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > pending 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > pending 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > needs_review 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > needs_review 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > paid 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > paid 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > cancelled 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > paid 0ms
+ ✓ test/unit/engine.test.ts > deriveStatus > is paid exactly when something verified, whatever else happened 37ms
+ ✓ test/unit/engine.test.ts > csv > defuses formulas and quotes 3ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > takes the operation index from the id 10ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > uses the received side of a path payment 1ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > ignores outgoing and internal payments 1ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > fills in the merge amount Horizon leaves out, only when it succeeded 1ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > reads account creation 1ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > reads every credit in a contract call 3ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > accepts a contract call with no balance changes 1ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > throws on unknown type 9ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > throws on negative amount 1ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > throws on bad asset code 2ms
+ ✓ test/unit/normalize.test.ts > incomingTransfers > throws on no issuer 0ms
+ ✓ test/unit/normalize.test.ts > transactionOf > refuses a record that disagrees with its transaction 3ms
+ ✓ test/unit/normalize.test.ts > cleanMemo > "hello" 1ms
+ ✓ test/unit/normalize.test.ts > cleanMemo > "" 0ms
+ ✓ test/unit/normalize.test.ts > cleanMemo > "Ẹ ṣé" 1ms
+ ✓ test/unit/normalize.test.ts > cleanMemo > "a\u0000b" 1ms
+ ✓ test/unit/normalize.test.ts > cleanMemo > "a\nb" 0ms
+ ✓ test/unit/normalize.test.ts > cleanMemo > "‮evil" 0ms
+ ✓ test/unit/normalize.test.ts > cleanMemo > refuses invalid UTF-8 0ms
+ ✓ test/unit/normalize.test.ts > cleanMemo > has nothing to say without bytes 0ms
+ ✓ test/integration/schema.test.ts > an order cannot be Paid > without a transfer 8ms
+ ✓ test/integration/schema.test.ts > an order cannot be Paid > by an underpaid transfer 93ms
+ ✓ test/integration/sync.test.ts > matching > marks an exact payment Paid and keeps its hash 111ms
+ ✓ test/integration/sync.test.ts > matching > reads a padded, lower-case reference 40ms
+ ✓ test/integration/sync.test.ts > matching > underpaid goes to review 34ms
+ ✓ test/integration/schema.test.ts > an order cannot be Paid > by claiming another outcome 89ms
+ ✓ test/integration/schema.test.ts > an order cannot be Paid > by leaving the outcome empty 84ms
+ ✓ test/integration/schema.test.ts > an order cannot be Paid > by another order's transfer 84ms
+ ✓ test/integration/sync.test.ts > matching > overpaid goes to review 36ms
+ ✓ test/integration/sync.test.ts > matching > wrong_asset goes to review 36ms
+ ✓ test/integration/sync.test.ts > matching > a look-alike asset is wrong_asset 33ms
+ ✓ test/integration/sync.test.ts > matching > a failed payment changes nothing, even for the exact amount 47ms
+ ✓ test/integration/sync.test.ts > matching > no memo is unmatched and the order stays pending 21ms
+ ✓ test/integration/sync.test.ts > matching > unknown reference is unmatched and the order stays pending 25ms
+ ✓ test/integration/sync.test.ts > matching > other text is unmatched and the order stays pending 20ms
+ ✓ test/integration/sync.test.ts > matching > numeric memo is unmatched and the order stays pending 23ms
+ ✓ test/integration/schema.test.ts > an order cannot be Paid > by a transfer mislabelled verified: wrong amount 87ms
+ ✓ test/integration/schema.test.ts > an order cannot be Paid > by a transfer mislabelled verified: wrong asset 89ms
+ ✓ test/integration/sync.test.ts > matching > a reference inside a hash memo does not match 22ms
+ ✓ test/integration/sync.test.ts > matching > another merchant's reference reveals nothing 36ms
+ ✓ test/integration/sync.test.ts > matching > the wrong account of the same merchant goes to review 30ms
+ ✓ test/integration/sync.test.ts > matching > a second payment keeps the order Paid and is flagged 48ms
+ ✓ test/integration/schema.test.ts > an order cannot be Paid > by a transfer mislabelled verified: wrong account 113ms
+ ✓ test/integration/sync.test.ts > matching > top-ups never add up to Paid 121ms
+ ✓ test/integration/sync.test.ts > matching > two payments in one transaction are never guessed at 46ms
+ ✓ test/integration/sync.test.ts > matching > outgoing operations beside one payment do not matter 37ms
+ ✓ test/integration/schema.test.ts > transfers > failed cannot be verified 105ms
+ ✓ test/integration/schema.test.ts > transfers > failed cannot claim success 98ms
+ ✓ test/integration/sync.test.ts > matching > one transaction can pay two merchants 91ms
+ ✓ test/integration/schema.test.ts > transfers > cannot repeat 95ms
+ ✓ test/integration/sync.test.ts > matching > a split transaction is judged whole, even across pages 70ms
+ ✓ test/integration/sync.test.ts > matching > contract, merge and create-account credits are recorded but never verify 59ms
+ ✓ test/integration/schema.test.ts > transfers > cannot verify one order twice 93ms
+ ✓ test/integration/schema.test.ts > transfers > cannot verify without an order 98ms
+ ✓ test/integration/sync.test.ts > matching > respects when an order was cancelled, by ledger time 71ms
+ ✓ test/integration/schema.test.ts > transfers > keep their verdict 85ms
+ ✓ test/integration/sync.test.ts > matching > new money reopens a closed review 69ms
+ ✓ test/integration/sync.test.ts > counting once > replaying the whole feed adds nothing 81ms
+ ✓ test/integration/schema.test.ts > transfers > keep their amount 87ms
+ ✓ test/integration/schema.test.ts > transfers > cannot be deleted once they paid an order 98ms
+ ✓ test/integration/schema.test.ts > transfers > cannot be dismissed when verified 104ms
+ ✓ test/integration/sync.test.ts > counting once > twenty syncs at once record each payment once 420ms
+ ✓ test/integration/schema.test.ts > orders > keep their terms: amount_stroops=1 163ms
+ ✓ test/integration/schema.test.ts > orders > keep their terms: asset_key='USDC:GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' 101ms
+ ✓ test/integration/schema.test.ts > orders > keep their terms: reference='STL-ZZZZZZZZZ' 92ms
+ ✓ test/integration/schema.test.ts > orders > keep their terms: receiving_address='GBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB' 96ms
+ ✓ test/integration/schema.test.ts > orders > have unique references 101ms
+ ✓ test/integration/schema.test.ts > orders > have unique order IDs 112ms
+ ✓ test/integration/schema.test.ts > orders > cannot use another merchant's account 86ms
+ ✓ test/integration/sync.test.ts > counting once > two accounts touching one order at once do not deadlock 749ms
+ ✓ test/integration/schema.test.ts > accounts and network > refuse S addresses 101ms
+ ✓ test/integration/schema.test.ts > accounts and network > refuse M addresses 85ms
+ ✓ test/integration/schema.test.ts > accounts and network > refuse C addresses 81ms
+ ✓ test/integration/sync.test.ts > counting once > a crash between writing and committing leaves nothing behind, and the retry is clean 63ms
+ ✓ test/integration/sync.test.ts > counting once > starts from now, not from history 20ms
+ ✓ test/integration/sync.test.ts > counting once > an archived account is not read 10ms
+ ✓ test/integration/sync.test.ts > hostile and broken input > a NUL memo does not stop the account 41ms
+ ✓ test/integration/sync.test.ts > hostile and broken input > an unreadable record is kept aside and later ones still count 45ms
+ ✓ test/integration/sync.test.ts > hostile and broken input > an unreadable record beside a payment stops it verifying 31ms
+ ✓ test/integration/sync.test.ts > hostile and broken input > an outage loses nothing 32ms
+ ✓ test/integration/schema.test.ts > accounts and network > have one owner at a time 84ms
+ ✓ test/integration/schema.test.ts > accounts and network > are Testnet only 79ms
+ ✓ test/integration/schema.test.ts > accounts and network > have one open epoch 80ms
+ ✓ test/integration/sync.test.ts > an outage halfway through a record retries it instead of setting it aside 26ms
+ ✓ test/integration/api.test.ts > login > is required everywhere except health, pay and auth 620ms
+ ✓ test/integration/schema.test.ts > records > transactions are append-only 187ms
+ ✓ test/integration/schema.test.ts > records > verification results are append-only 173ms
+ ✓ test/integration/schema.test.ts > records > resolutions are append-only 87ms
+ ✓ test/integration/schema.test.ts > migrating again changes nothing 91ms
+ ✓ test/integration/schema.test.ts > the Drizzle schema matches the database 112ms
+ ✓ test/integration/api.test.ts > login > gives each user one merchant, even for simultaneous first requests 600ms
+ ✓ test/integration/api.test.ts > login > rejects a wrong password and short passwords 448ms
+ ✓ test/integration/api.test.ts > login > signs out 239ms
+ ✓ test/integration/api.test.ts > accounts > refuses a secret key and does not repeat it 246ms
+ ✓ test/integration/api.test.ts > accounts > refuses "" 201ms
+ ✓ test/integration/api.test.ts > accounts > refuses "G" 213ms
+ ✓ test/integration/api.test.ts > accounts > refuses "GABC" 201ms
+ ✓ test/integration/sync.test.ts > any history > pages, repeats and concurrency never change the result, and money always adds up 2594ms
+ ✓ test/integration/api.test.ts > accounts > refuses "MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" 231ms
+ ✓ test/integration/api.test.ts > accounts > refuses "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" 230ms
+ ✓ test/integration/api.test.ts > accounts > refuses "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" 223ms
+ ✓ test/integration/sync.test.ts > Testnet resets > stops instead of reading an empty feed as quiet 616ms
+ ✓ test/integration/api.test.ts > accounts > refuses an account that does not exist 249ms
+ ✓ test/integration/api.test.ts > accounts > belongs to one merchant at a time 512ms
+ ✓ test/integration/sync.test.ts > Testnet resets > is noticed even after the new network passes the old height 569ms
+ ✓ test/integration/api.test.ts > accounts > adding it again resumes where it stopped 448ms
+ ✓ test/integration/sync.test.ts > Testnet resets > a lagging node is not a reset 736ms
+ ✓ test/integration/api.test.ts > accounts > cannot be archived with open orders 456ms
+ ✓ test/integration/api.test.ts > accounts > lists its assets 276ms
+ ✓ test/integration/sync.test.ts > Testnet resets > trimmed history is not a reset 711ms
+ ✓ test/integration/api.test.ts > orders > get a unique ID and reference, and full detail 544ms
+ ✓ test/integration/api.test.ts > orders > refuse amount "0" 225ms
+ ✓ test/integration/sync.test.ts > Testnet resets > a new epoch starts clean: the same operation ids are new payments, old references do not match 782ms
+ ✓ test/integration/api.test.ts > orders > refuse amount "-1" 236ms
+ ✓ test/integration/api.test.ts > orders > refuse amount "1.00000001" 263ms
+ ✓ test/integration/api.test.ts > orders > refuse amount "abc" 248ms
+ ✓ test/integration/sync.test.ts > Testnet resets > refuses any other network 648ms
+ ✓ test/integration/api.test.ts > orders > refuse amount "1e5" 247ms
+ ✓ test/integration/api.test.ts > orders > refuse amount "999999999999999" 217ms
+ ✓ test/integration/api.test.ts > orders > refuse amount "" 215ms
+ ✓ test/integration/api.test.ts > orders > refuse amount 5 229ms
+ ✓ test/integration/api.test.ts > orders > need a trustline, authorisation and room 296ms
+ ✓ test/integration/api.test.ts > orders > need a due date in the future 288ms
+ ✓ test/integration/api.test.ts > orders > become Paid with a hash and Explorer link, with no one setting it 346ms
+ ✓ test/integration/api.test.ts > orders > count received money in the order asset only 356ms
+ ✓ test/integration/api.test.ts > orders > are searched and filtered 544ms
+ ✓ test/integration/api.test.ts > orders > cancel only while pending, after looking for a payment 372ms
+ ✓ test/integration/api.test.ts > review > nothing a merchant can do makes an order Paid 428ms
+ ✓ test/integration/api.test.ts > review > dismissing returns an order to pending but keeps the money in totals 344ms
+ ✓ test/integration/api.test.ts > review > verified and failed transactions cannot be dismissed or linked 317ms
+ ✓ test/integration/api.test.ts > review > requires a note 228ms
+ ✓ test/integration/api.test.ts > review > suggests by amount and by near-miss reference, and applies nothing 302ms
+ ✓ test/integration/api.test.ts > transactions and reports > show matched, unmatched, failed and review groups with every check 473ms
+ ✓ test/integration/api.test.ts > transactions and reports > count payments per day, in the merchant timezone 517ms
+ ✓ test/integration/api.test.ts > transactions and reports > never add two assets together 209ms
+ ✓ test/integration/api.test.ts > transactions and reports > export CSV, with formulas defused 285ms
+ ✓ test/integration/api.test.ts > pay page > shows a customer how to pay, and stops when the order is settled 247ms
+ ✓ test/integration/api.test.ts > pay page > cannot be reached with public identifiers 223ms
+ ✓ test/integration/api.test.ts > paying with a wallet > builds exactly the payment the order asks for 204ms
+ ✓ test/integration/api.test.ts > paying with a wallet > relays it signed, and being sent does not make the order Paid 280ms
+ ✓ test/integration/api.test.ts > paying with a wallet > refuses to relay anything else 358ms
+ ✓ test/integration/api.test.ts > paying with a wallet > explains why a wallet cannot pay 242ms
+ ✓ test/integration/api.test.ts > paying with a wallet > passes on a rejection in words, and an unknown result as pending 237ms
+ ✓ test/integration/api.test.ts > one request, one order > even when it is sent five times at once 463ms
+ ✓ test/integration/api.test.ts > settings > rename the business, as customers see it 282ms
+ ✓ test/integration/api.test.ts > settings > change the password only with the old one 1351ms
+ ✓ test/integration/api.test.ts > another merchant > gets 404 from every route that names something of mine 652ms
+ ✓ test/integration/api.test.ts > failures > answer 503 while Testnet is down 225ms
+ ✓ test/integration/api.test.ts > failures > reject malformed requests without leaking details 216ms
+ ✓ test/integration/api.test.ts > failures > limit how often a sync can be forced 292ms
+ ✓ test/integration/api.test.ts > health > is bad when nobody is watching, good when someone is, bad after a reset 205ms
+ Test Files  5 passed (5)
+      Tests  220 passed (220)
+   Duration  29.86s (tests 70%, import 28%, transform 2%)

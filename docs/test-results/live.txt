@@ -1,0 +1,3 @@
+ ✓ test/live/horizon.test.ts > reads recent live records of every type without error 2574ms
+ ✓ test/live/horizon.test.ts > a cursor beyond the latest ledger still looks like a quiet account 731ms
+      Tests  2 passed (2)

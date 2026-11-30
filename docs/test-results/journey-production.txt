@@ -1,0 +1,28 @@
+Preparing wallets…
+ok   a new merchant signs up and lands on the overview
+ok   a pasted secret key is refused before it leaves the browser
+ok   the receiving account is added and watched
+ok   an order is created with a payment link
+ok   declining in the wallet sends nothing
+ok   a wallet on another network is refused
+ok   the customer pays in one click and the page turns Paid  (0.6s after sending)
+ok   the merchant’s open screen turns Paid without a reload  (3s later)
+ok   and says so with a notice
+ok   the link cannot be paid twice
+ok   proof leads to the public record
+ok   a short payment holds the order, live, with the exact reason
+ok   the balance can be asked for in one click
+ok   closing it with a note never makes it Paid
+ok   money with no reference is announced and the order stays waiting
+ok   linking it by hand does not make the order Paid either
+ok   a wallet without the money is told so before anything is sent
+ok   a payment that failed on the ledger leaves the order waiting
+ok   the report adds up to what the ledger says arrived  (159.0000000 received, 48.0000000 matched)
+ok   the export has every payment
+ok   the overview shows it
+ok   a new business name reaches customers
+ok   signing out closes the door
+ok   no errors on any page
+
+The whole journey works.
+exit 0

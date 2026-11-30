@@ -1,0 +1,16 @@
+ ✓ src/lib/format.test.ts > money > 10.0000000 4ms
+ ✓ src/lib/format.test.ts > money > 1234567.5000000 0ms
+ ✓ src/lib/format.test.ts > money > 0.0000001 0ms
+ ✓ src/lib/format.test.ts > money > -6.0000000 0ms
+ ✓ src/lib/format.test.ts > money > 922337203685.4775807 0ms
+ ✓ src/lib/format.test.ts > money > round-trips exactly 1ms
+ ✓ src/lib/format.test.ts > money > never divides by zero 0ms
+ ✓ src/lib/format.test.ts > money > ago 2ms
+ ✓ src/lib/format.test.ts > verdict > only says safe to hand over when paid 2ms
+ ✓ src/lib/format.test.ts > verdict > gives the real reason 1ms
+ ✓ src/lib/format.test.ts > verdict > does not claim nothing arrived when a payment was dismissed 0ms
+ ✓ src/lib/format.test.ts > verdict > says when money reached a cancelled order 0ms
+ ✓ src/lib/format.test.ts > never advises closing an order that cannot be closed 0ms
+ ✓ src/lib/format.test.ts > a closed order never looks paid 0ms
+ ✓ src/lib/format.test.ts > says why an order is held 0ms
+      Tests  15 passed (15)
