@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.pgdata/
+.DS_Store
+coverage/
+*.secret.json
+AGENTS.md
+next-env.d.ts
+.next/
+*.webm
